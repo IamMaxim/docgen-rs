@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1](https://github.com/IamMaxim/docgen-rs/compare/docgen-render-v0.10.0...docgen-render-v0.10.1) - 2026-12-27
+
+### Fixed
+
+- *(sidebar)* render directory folder-note titles, falling back to folder name
+
 ## [0.10.0](https://github.com/IamMaxim/docgen-rs/compare/docgen-render-v0.9.1...docgen-render-v0.10.0) - 2026-11-02
 
 ### Other

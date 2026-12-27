@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1](https://github.com/IamMaxim/docgen-rs/compare/v0.10.0...v0.10.1) - 2026-12-27
+
+### Fixed
+
+- sidebar directories display the `index.md` folder-note title instead of the raw directory name
+
 ## [0.10.0](https://github.com/IamMaxim/docgen-rs/compare/v0.9.1...v0.10.0) - 2026-11-02
 
 ### Other

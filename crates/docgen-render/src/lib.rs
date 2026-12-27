@@ -1659,6 +1659,7 @@ mod tests {
     fn sidebar_renders_nested_dir_as_details() {
         let tree = vec![TreeNode::Dir {
             name: "guide".into(),
+            title: None,
             slug: None,
             children: vec![TreeNode::Doc {
                 name: "intro".into(),
@@ -1671,6 +1672,21 @@ mod tests {
         assert!(html.contains("<summary"));
         assert!(html.contains("docgen-tree"));
         // Each folder carries a stable path key so its collapse state persists.
+        assert!(html.contains(r#"data-tree-path="/guide""#));
+    }
+
+    #[test]
+    fn sidebar_uses_folder_note_title_for_dir_label() {
+        let tree = vec![TreeNode::Dir {
+            name: "guide".into(),
+            title: Some("User Guide".into()),
+            slug: Some("guide/index".into()),
+            children: vec![],
+        }];
+        let html = page("x", &tree);
+        assert!(html.contains(">User Guide</a>"));
+        assert!(!html.contains(">guide</a>"));
+        // The stable path key still uses the folder name.
         assert!(html.contains(r#"data-tree-path="/guide""#));
     }
 
