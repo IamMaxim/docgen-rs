@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.2](https://github.com/IamMaxim/docgen-rs/compare/docgen-render-v0.10.1...docgen-render-v0.10.2) - 2026-12-27
+
+### Fixed
+
+- *(sidebar)* render directory-name fallback correctly when a folder has no `index.md` title
+
 ## [0.10.1](https://github.com/IamMaxim/docgen-rs/compare/docgen-render-v0.10.0...docgen-render-v0.10.1) - 2026-12-27
 
 ### Fixed
