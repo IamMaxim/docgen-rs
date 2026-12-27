@@ -50,6 +50,10 @@ pub struct Doc {
 pub enum TreeNode {
     Dir {
         name: String,
+        /// Display title from this folder's `index.md` note, if any. Falls back to
+        /// `name` in the sidebar when the directory has no folder note.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        title: Option<String>,
         /// Slug of this folder's "folder note" — an `index.md` directly inside the
         /// directory. `Some` makes the folder label a link to that page (clicking
         /// the folder focuses its note); `None` is a plain, non-navigable group.

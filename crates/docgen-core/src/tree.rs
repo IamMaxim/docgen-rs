@@ -7,8 +7,9 @@ struct Builder {
     dirs: BTreeMap<String, Builder>,
     docs: BTreeMap<String, (String, String)>, // leaf name -> (slug, title)
     /// Folder note: an `index.md` directly inside this directory. Stored as its
-    /// slug instead of being added to `docs`, so the folder itself links to it.
-    note: Option<String>,
+    /// `(slug, title)` instead of being added to `docs`, so the folder itself
+    /// links to it and uses the note's title as its sidebar label.
+    note: Option<(String, String)>,
     /// `sidebar: false` on this directory's `index.md` — hide the entire subtree.
     hidden: bool,
 }
@@ -22,7 +23,7 @@ fn insert(node: &mut Builder, parts: &[&str], slug: &str, title: &str, depth: us
             if hidden {
                 node.hidden = true;
             } else {
-                node.note = Some(slug.to_string());
+                node.note = Some((slug.to_string(), title.to_string()));
             }
         }
         // A hidden leaf is dropped from the tree entirely (it still builds + is
@@ -54,7 +55,10 @@ fn to_nodes(builder: Builder) -> Vec<TreeNode> {
         if child.hidden {
             continue;
         }
-        let slug = child.note.clone();
+        let (slug, title) = match child.note.clone() {
+            Some((slug, title)) => (Some(slug), Some(title)),
+            None => (None, None),
+        };
         let children = to_nodes(child);
         // Prune a directory left empty by hidden children: with no children and
         // no folder note it would render as a dangling, non-navigable group.
@@ -63,6 +67,7 @@ fn to_nodes(builder: Builder) -> Vec<TreeNode> {
         }
         out.push(TreeNode::Dir {
             name,
+            title,
             slug,
             children,
         });
@@ -194,16 +199,31 @@ mod tests {
         match &tree[0] {
             TreeNode::Dir {
                 name,
+                title,
                 slug,
                 children,
             } => {
                 assert_eq!(name, "guide");
+                assert_eq!(title.as_deref(), Some("Guide"));
                 assert_eq!(slug.as_deref(), Some("guide/index"));
                 // Only `intro` is a child — no `index` entry.
                 assert_eq!(children.len(), 1);
                 assert!(
                     matches!(&children[0], TreeNode::Doc { slug, .. } if slug == "guide/intro")
                 );
+            }
+            other => panic!("expected dir, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn dir_without_folder_note_has_no_title() {
+        let docs = vec![doc("guide/intro", "Intro")];
+        let tree = build_tree(&docs);
+        match &tree[0] {
+            TreeNode::Dir { name, title, .. } => {
+                assert_eq!(name, "guide");
+                assert_eq!(title, &None);
             }
             other => panic!("expected dir, got {other:?}"),
         }
