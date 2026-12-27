@@ -1673,6 +1673,22 @@ mod tests {
         assert!(html.contains("docgen-tree"));
         // Each folder carries a stable path key so its collapse state persists.
         assert!(html.contains(r#"data-tree-path="/guide""#));
+        // Without a folder-note title the label falls back to the directory name.
+        assert!(html.contains("guide</summary>"));
+        assert!(!html.contains(r#"{"value""#));
+    }
+
+    #[test]
+    fn sidebar_falls_back_to_dir_name_when_title_absent() {
+        let tree = vec![TreeNode::Dir {
+            name: "adr".into(),
+            title: None,
+            slug: Some("adr/index".into()),
+            children: vec![],
+        }];
+        let html = page("x", &tree);
+        assert!(html.contains(">adr</a>"));
+        assert!(!html.contains(r#"{"value""#));
     }
 
     #[test]
